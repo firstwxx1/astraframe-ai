@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;" />
+  <title>连接中断 · 星映工坊 AstraFrame AI</title>
+  <style>
+    :root {
+      --bg: #F8F9FB;
+      --card: rgba(255, 255, 255, 0.90);
+      --border: rgba(15, 23, 42, 0.08);
+      --text-primary: #0B1220;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --accent: #2563EB;
+      --accent-soft: rgba(37, 99, 235, 0.09);
+      --obsidian: #0B1220;
+      --obsidian-hover: #182338;
+      --surface-subtle: #F1F5F9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background-image:
+        radial-gradient(640px 360px at 50% 0%, rgba(37, 99, 235, 0.07), transparent 72%),
+        radial-gradient(520px 320px at 82% 88%, rgba(91, 231, 203, 0.07), transparent 70%);
+    }
+
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px 38px 34px;
+      box-shadow:
+        0 20px 50px -22px rgba(11, 18, 32, 0.14),
+        0 2px 8px rgba(11, 18, 32, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #2563EB 0%, #5BE7CB 55%, #8B7CFF 100%);
+      opacity: 0.9;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      box-shadow: 0 8px 20px -8px rgba(11, 18, 32, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      height: 42px;
+      padding: 0 20px;
+      transition: background-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      flex: 1;
+      box-shadow: 0 6px 16px -6px rgba(11, 18, 32, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--obsidian-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.72;
+      cursor: wait;
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-subtle);
+      border-color: rgba(15, 23, 42, 0.2);
+    }
+
+    .checklist {
+      background: #F8FAFC;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .checklist-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 9px;
+      letter-spacing: 0.01em;
+    }
+
+    .checklist ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .checklist li {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .checklist li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(37, 99, 235, 0.55);
+    }
+
+    .tech-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      user-select: text;
+    }
+
+    .tech-code {
+      font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace;
+      background: var(--surface-subtle);
+      color: var(--text-secondary);
+      padding: 3px 8px;
+      border-radius: 6px;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hint {
+      flex-shrink: 0;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <div class="brand-row">
+      <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true">
+        <defs>
+          <linearGradient id="af-bg" x1="72" y1="40" x2="440" y2="472" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#172746"/>
+            <stop offset="0.52" stop-color="#0B1220"/>
+            <stop offset="1" stop-color="#05080F"/>
+          </linearGradient>
+          <linearGradient id="af-star" x1="148" y1="88" x2="386" y2="424" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#A795FF"/>
+            <stop offset="0.46" stop-color="#5BE7CB"/>
+            <stop offset="1" stop-color="#CEFFEF"/>
+          </linearGradient>
+          <radialGradient id="af-halo" cx="0" cy="0" r="1" gradientTransform="translate(256 252) rotate(90) scale(218)" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5BE7CB" stop-opacity="0.34"/>
+            <stop offset="0.5" stop-color="#8B7CFF" stop-opacity="0.15"/>
+            <stop offset="1" stop-color="#8B7CFF" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="af-edge" x1="108" y1="108" x2="404" y2="404" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFFFFF" stop-opacity="0.78"/>
+            <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.16"/>
+            <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.42"/>
+          </linearGradient>
+        </defs>
+        <rect x="16" y="16" width="480" height="480" rx="116" fill="url(#af-bg)"/>
+        <rect x="18" y="18" width="476" height="476" rx="114" fill="none" stroke="url(#af-edge)" stroke-width="4"/>
+        <circle cx="256" cy="256" r="216" fill="url(#af-halo)"/>
+        <g fill="none" stroke="#EAF1FF" stroke-opacity="0.60" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M148 206V148h58"/>
+          <path d="M306 148h58v58"/>
+          <path d="M364 306v58h-58"/>
+          <path d="M206 364h-58v-58"/>
+        </g>
+        <path d="M256 88c8.8 78.3 78.9 148.2 168 168-89.1 19.8-159.2 89.7-168 168-8.8-78.3-78.9-148.2-168-168 89.1-19.8 159.2-89.7 168-168Z" fill="url(#af-star)"/>
+        <circle cx="256" cy="256" r="58" fill="#0B1220"/>
+        <path d="M241 226.5v59l49-29.5-49-29.5Z" fill="#F7F9FF"/>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">星映工坊 · AstraFrame AI</span>
+        <span class="brand-sub">AI 影像与视频创作桌面端</span>
+      </div>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span id="status-badge">网络连接异常</span>
+    </div>
+
+    <h1 id="error-title">暂时无法连接到星映工坊</h1>
+    <p id="error-desc" class="desc">请检查网络连接与系统代理设置，然后尝试重新连接。</p>
+
+    <div class="actions">
+      <button id="btn-retry" class="btn-primary" type="button">重新连接</button>
+      <button id="btn-home" class="btn-secondary" type="button">返回首页</button>
+    </div>
+
+    <section class="checklist" aria-label="网络排查建议">
+      <div class="checklist-title">排查建议</div>
+      <ul>
+        <li>确认当前设备已正常连接 Wi-Fi 或有线网络，且可访问互联网。</li>
+        <li>如使用系统代理或加速工具，请检查代理服务是否已启动或端口是否有效。</li>
+        <li>若提示证书异常，请核对本机日期时间是否准确，并检查安全软件拦截设置。</li>
+      </ul>
+    </section>
+
+    <div class="tech-bar">
+      <span id="error-meta" class="tech-code">诊断信息：连接中断</span>
+      <span class="hint">按 F5 快速重连</span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULT_ORIGIN = 'https://your-domain.example.com';
+      const params = new URLSearchParams(window.location.search);
+
+      function parseAllowedOrigin(raw) {
+        if (typeof raw !== 'string') return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.username || parsed.password) return null;
+          if (parsed.protocol === 'https:') {
+            return parsed;
+          }
+          if (
+            parsed.protocol === 'http:' &&
+            (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1' || parsed.hostname === '[::1]')
+          ) {
+            return parsed;
+          }
+        } catch {}
+        return null;
+      }
+
+      const parsedOrigin = parseAllowedOrigin(params.get('origin') || '') || new URL(DEFAULT_ORIGIN);
+      const ALLOWED_ORIGIN = parsedOrigin.origin;
+      const HOME_URL = ALLOWED_ORIGIN + '/';
+      const displayHost = parsedOrigin.host;
+
+      function sanitizeTarget(raw) {
+        if (typeof raw !== 'string') return HOME_URL;
+        const trimmed = raw.trim();
+        if (trimmed === ALLOWED_ORIGIN) return HOME_URL;
+        if (!trimmed.startsWith(HOME_URL)) return HOME_URL;
+        try {
+          const parsed = new URL(trimmed);
+          if (parsed.protocol === parsedOrigin.protocol && parsed.origin === ALLOWED_ORIGIN) {
+            return parsed.href;
+          }
+        } catch {}
+        return HOME_URL;
+      }
+
+      function resolveGuidance(codeStr, reasonStr) {
+        const reason = String(reasonStr || '').trim().toUpperCase();
+        const code = Number.parseInt(codeStr, 10);
+
+        if (reason.includes('ERR_INTERNET_DISCONNECTED') || code === -106) {
+          return {
+            badge: '设备已离线',
+            title: '当前网络已断开',
+            desc: '未检测到可用的互联网连接。请检查 Wi-Fi、网线或路由器状态，恢复联网后点击重新连接。',
+          };
+        }
+        if (reason.includes('ERR_NAME_NOT_RESOLVED') || code === -105) {
+          return {
+            badge: '域名解析失败',
+            title: '无法解析服务器地址',
+            desc: '本机 DNS 暂时未能解析 ' + displayHost + '。请检查网络 DNS 设置，或确认代理软件配置正常。',
+          };
+        }
+        if (reason.includes('ERR_CONNECTION_TIMED_OUT') || reason.includes('ERR_TIMED_OUT') || code === -118 || code === -7) {
+          return {
+            badge: '连接超时',
+            title: '连接服务器响应超时',
+            desc: '当前网络延迟较高或连接受阻。请稍候片刻重试，或切换网络 / 检查代理线路后再连接。',
+          };
+        }
+        if (reason.includes('ERR_PROXY_') || reason.includes('PROXY') || code === -130 || code === -127 || code === -131) {
+          return {
+            badge: '代理连接异常',
+            title: '系统代理无法连通',
+            desc: '客户端检测到系统网络代理不可用。请检查代理客户端是否已运行，或在系统设置中关闭无效代理后重试。',
+          };
+        }
+        if (reason.includes('ERR_CERT_') || reason.includes('ERR_SSL_') || (code <= -200 && code >= -220) || code === -107 || code === -113) {
+          return {
+            badge: '安全校验拦截',
+            title: 'HTTPS 安全证书校验未通过',
+            desc: '为保护您的账号与作品数据安全，客户端已阻止不安全连接。请确认系统时间准确，并排查防火墙或抓包代理软件。',
+          };
+        }
+        if (reason.includes('ERR_CONNECTION_REFUSED') || code === -102) {
+          return {
+            badge: '连接被拒绝',
+            title: '服务器暂时拒绝连接',
+            desc: '目标服务可能正在短暂维护或被本地防火墙拦截，请稍后重试。',
+          };
+        }
+        if (reason.includes('ERR_CONNECTION_RESET') || reason.includes('ERR_CONNECTION_CLOSED') || code === -101 || code === -100) {
+          return {
+            badge: '连接中断',
+            title: '与服务器的连接意外中断',
+            desc: '网络传输过程中连接被重置。请检查网络稳定性、代理节点或防火墙设置后重试。',
+          };
+        }
+        if (reason.includes('ERR_ADDRESS_UNREACHABLE') || code === -109) {
+          return {
+            badge: '地址不可达',
+            title: '无法访问云端服务地址',
+            desc: '当前网络路由无法到达服务器，请检查本地网络连接或代理设置。',
+          };
+        }
+        if (reason.includes('ERR_NETWORK_CHANGED') || code === -21) {
+          return {
+            badge: '网络已切换',
+            title: '检测到网络环境变化',
+            desc: '设备网络刚刚发生切换，等待连接稳定后点击重新连接即可继续创作。',
+          };
+        }
+        return {
+          badge: '连接失败',
+          title: '暂时无法连接到星映工坊',
+          desc: '云端服务暂时无法加载。请检查网络连接与系统代理状态，稍后点击重新连接。',
+        };
+      }
+
+      const rawCode = (params.get('code') || '').trim();
+      const rawReason = (params.get('reason') || '').trim();
+      const targetUrl = sanitizeTarget(params.get('target') || params.get('url') || '');
+      const guidance = resolveGuidance(rawCode, rawReason);
+
+      const badgeEl = document.getElementById('status-badge');
+      const titleEl = document.getElementById('error-title');
+      const descEl = document.getElementById('error-desc');
+      const metaEl = document.getElementById('error-meta');
+      const retryBtn = document.getElementById('btn-retry');
+      const homeBtn = document.getElementById('btn-home');
+
+      if (badgeEl) badgeEl.textContent = guidance.badge;
+      if (titleEl) titleEl.textContent = guidance.title;
+      if (descEl) descEl.textContent = guidance.desc;
+
+      const metaParts = [];
+      if (rawReason) metaParts.push(rawReason);
+      if (rawCode) metaParts.push('CODE ' + rawCode);
+      if (metaEl) {
+        metaEl.textContent = metaParts.length > 0 ? metaParts.join(' · ') : '诊断信息：连接中断';
+      }
+
+      function navigateTo(url, button) {
+        if (button) {
+          button.disabled = true;
+          button.textContent = '正在连接...';
+        }
+        window.location.href = url;
+      }
+
+      if (retryBtn) {
+        retryBtn.addEventListener('click', function () {
+          navigateTo(targetUrl, retryBtn);
+        });
+      }
+
+      if (homeBtn) {
+        homeBtn.addEventListener('click', function () {
+          navigateTo(HOME_URL, homeBtn);
+        });
+      }
+
+      window.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' && document.activeElement === document.body) {
+          navigateTo(targetUrl, retryBtn);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

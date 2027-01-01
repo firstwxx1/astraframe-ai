@@ -1,0 +1,52 @@
+{
+  "name": "astraframe-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "星映工坊 AstraFrame AI — 全栈 AI 视频与图像创作工作台、批量生图工厂、开放 API 与商业计费平台",
+  "license": "MIT",
+  "homepage": "https://github.com/firstwxx1/astraframe-ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/firstwxx1/astraframe-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/firstwxx1/astraframe-ai/issues"
+  },
+  "keywords": [
+    "ai",
+    "video-generation",
+    "image-generation",
+    "flow-studio",
+    "electron",
+    "express",
+    "react",
+    "typescript",
+    "sqlite"
+  ],
+  "scripts": {
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev:web": "npm --prefix web run dev",
+    "start:dev": "tsx server/src/index.ts",
+    "build:server": "tsc -p tsconfig.json",
+    "build:web": "npm --prefix web run build",
+    "build:all": "npm run build:server && npm --prefix web run build",
+    "start": "node server/dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:server": "tsx --test server/tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "sharp": "^0.35.6",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.14.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

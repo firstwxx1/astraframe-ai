@@ -1,0 +1,38 @@
+[Unit]
+Description=AstraFrame AI (PrismForge) Production Server
+Documentation=https://github.com/firstwxx1/astraframe-ai
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=prismforge
+Group=prismforge
+WorkingDirectory=/opt/prismforge-ai
+EnvironmentFile=/opt/prismforge-ai/.env
+ExecStart=/usr/bin/node /opt/prismforge-ai/server/dist/index.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=20
+KillSignal=SIGTERM
+LimitNOFILE=65535
+UMask=0027
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/opt/prismforge-ai/server/data
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=prismforge
+
+[Install]
+WantedBy=multi-user.target

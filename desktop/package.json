@@ -1,0 +1,15 @@
+{
+  "name": "astra-frame-ai-desktop",
+  "productName": "星映工坊 AstraFrame AI",
+  "version": "1.0.2",
+  "private": true,
+  "license": "MIT",
+  "description": "星映工坊 AstraFrame AI Electron 桌面客户端源码",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^35.7.5"
+  }
+}

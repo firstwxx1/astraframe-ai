@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+server/dist/
+web/dist/
+coverage/
+*.tsbuildinfo
+
+# Runtime data, SQLite databases & backups
+server/data/
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.db.gz
+*.bak
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.runtime-secrets.json
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Desktop build artifacts & installers
+desktop/config.json
+desktop/dist/
+desktop/out/
+desktop/staging*/
+desktop/*.exe
+desktop/installer/*.exe
+desktop/*.7z
+desktop/*.asar*
+desktop/*.old
+
+# Editor, OS & internal handoff files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+HANDOFF_FOR_GPT.md
